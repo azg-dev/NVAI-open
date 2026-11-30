@@ -21,6 +21,10 @@ Everything below this section is the unmodified upstream README.
 4. **Animate with H3.** Feed the finished 1024 frame to MiniMax H3 image-to-video as the first frame. H3 clip time
    (~4 min per 5 s on a 5090) is now spent only on a composition already chosen, instead of blind H3 retries.
    Jeveration replaces the blind-retry loop, not H3.
+5. **Sprite animation variant.** For character sprite sheets instead of video clips, Comfyui-H3Anim takes a
+   Qwen-Image character sheet into H3 and outputs frames plus a slice-coordinate JSON. Thread notes and the
+   comment tips are in [docs/H3-SPRITE-ANIMATION.md](docs/H3-SPRITE-ANIMATION.md). The draft → cull stage
+   still applies: choose the composition cheap before spending H3 time.
 
 REST/MCP equivalent: `generate_image` with `model_id="jeveration"`, `batch_size=8`; finish with
 `model_id="qwen-image-2512-nvfp4"`, `image_asset_id=<draft>`, `denoise=0.55`, same prompt, 1024×1024, Wuli Turbo LoRA,
